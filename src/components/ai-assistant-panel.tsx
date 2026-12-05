@@ -29,6 +29,7 @@ import {
   Briefcase,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { aiFetch } from "@/lib/ai/fetch";
 
 type Entity =
   | "task"
@@ -279,7 +280,7 @@ export default function AIAssistantPanel({ userId }: Props) {
     ]);
 
     try {
-      const response = await fetch("/api/ai/chat", {
+      const response = await aiFetch("/api/ai/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: content }),
@@ -332,7 +333,7 @@ export default function AIAssistantPanel({ userId }: Props) {
     setError("");
 
     try {
-      const response = await fetch("/api/ai/action", {
+      const response = await aiFetch("/api/ai/action", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action }),

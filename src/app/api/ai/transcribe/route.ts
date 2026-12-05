@@ -2,6 +2,7 @@ import { GoogleGenAI } from "@google/genai";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { geminiModels, isTemporaryGeminiError, wait } from "@/lib/gemini";
+import { allow, clientKey } from "@/lib/ai/rate-limit";
 
 const MAX_BYTES = 4 * 1024 * 1024; // ~2 minutes of 16 kHz mono WAV
 
@@ -26,7 +27,14 @@ export async function POST(request: Request) {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    return NextResponse.json({ error: "Please sign in again." }, { status: 401 });
+    // The public demo may use voice input too, within a small per-visitor allowance.
+    const isDemo = request.headers.get("x-lifeos-demo") === "1";
+    if (!isDemo) {
+      return NextResponse.json({ error: "Please sign in again." }, { status: 401 });
+    }
+    if (!allow(`demo-stt:${clientKey(request)}`, 15, 10 * 60_000) || !allow("demo-stt:all", 400, 60 * 60_000)) {
+      return NextResponse.json({ error: "The demo has reached its voice limit for now. Type your request instead." }, { status: 429 });
+    }
   }
 
   const mimeType = (request.headers.get("content-type") ?? "").split(";")[0].trim();

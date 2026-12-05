@@ -7,6 +7,7 @@ import {
   AtSign,
   CheckCircle2,
   Eye,
+  FlaskConical,
   EyeOff,
   Info,
   Loader2,
@@ -83,7 +84,9 @@ export default function LoginPage() {
   const status = new URLSearchParams(search).get("status");
   const statusMessage = status ? STATUS_MESSAGES[status] : undefined;
 
-  const [mode, setMode] = useState<Mode>("signin");
+  const [modeChoice, setMode] = useState<Mode | null>(null);
+  // "/login?mode=signup" (e.g. from the demo banner) opens on Create account.
+  const mode: Mode = modeChoice ?? (new URLSearchParams(search).get("mode") === "signup" ? "signup" : "signin");
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -470,6 +473,16 @@ export default function LoginPage() {
               </form>
             </>
           )}
+
+          <div className="mt-6 flex items-center gap-3 text-xs text-white/60" aria-hidden>
+            <span className="h-px flex-1 bg-white/10" /> or <span className="h-px flex-1 bg-white/10" />
+          </div>
+          <a
+            href="/demo"
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-300/35 bg-cyan-400/[0.08] px-4 py-3 text-[15px] font-semibold text-cyan-100 transition hover:bg-cyan-400/[0.16] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+          >
+            <FlaskConical size={18} aria-hidden /> Try the demo, no sign-up
+          </a>
 
           <p className="mt-6 text-center text-xs text-white/65">Secured by Supabase Auth · Your browser can save your password</p>
         </section>

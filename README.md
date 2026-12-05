@@ -2,6 +2,8 @@
 
 **One platform to organise everyday life — with Nova, an AI assistant you can simply talk to.**
 
+**[▶ Try the live demo, no sign-up](https://lifeos-omega-sable.vercel.app/demo)** · [Create a free account](https://lifeos-omega-sable.vercel.app/login?mode=signup)
+
 LifeOS brings tasks, calendar, money, goals, documents and job applications into one place. Nova, the built-in assistant powered by Google Gemini, can brief you on your day, answer questions about your own data and make changes for you by voice or text. It always shows the change and waits for you to confirm before saving anything.
 
 > Built by Shyam Gunturi (MSc Computer Science with Advanced Practice, Teesside University) as an independent project, developed with AI tools as a pair-programming partner.
@@ -27,6 +29,7 @@ LifeOS uses its own **Ink & Saffron** identity: a deep ink-teal background, saff
 | **Insights** | Completion rate, tasks by category, 7-day load, income vs spending, goal progress, auto-written highlights |
 | **Settings** | Username, accessibility, Nova voice options, keyboard shortcuts |
 | **Accounts** | Sign up with username, email confirmation that works on any device, forgot password, "keep me signed in", password-manager support |
+| **Public demo** | `/demo` opens the full app with sample data and no account. Changes stay in the visitor's browser (reset any time), Nova answers from the sample data through a rate-limited route, and AI-proposed changes go through the same validation as the real app |
 | **Accessibility** | High contrast, larger text, reduced motion, readable font, full keyboard use, screen-reader announcements, skip link, focus-trapped dialogs |
 | **Installable app** | Install from Chrome, Edge or Safari on Windows, Mac, Android or iPhone, with its own icon and window. An in-app "Install LifeOS" button, a service worker that opens an offline screen when there is no connection, and no personal data cached on the device |
 
