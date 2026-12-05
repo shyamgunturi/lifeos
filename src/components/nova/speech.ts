@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { aiFetch } from "@/lib/ai/fetch";
 
 /* ------------------------------------------------------------------ */
 /* Minimal Web Speech API typings (not shipped in TypeScript's DOM lib) */
@@ -426,7 +427,7 @@ export function useGeminiDictation({ onFinal, onError }: DictationOptions) {
       setTranscribing(true);
       try {
         const wav = await encodeWav16k(pcm, sampleRate);
-        const response = await fetch("/api/ai/transcribe", {
+        const response = await aiFetch("/api/ai/transcribe", {
           method: "POST",
           headers: { "Content-Type": "audio/wav" },
           body: wav,
