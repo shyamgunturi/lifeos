@@ -3,6 +3,8 @@
 
 import { LifeOSMark } from "@/components/brand-mark";
 import { InstallAppButton } from "@/components/install-app";
+import { DemoBanner } from "@/components/demo-banner";
+import { isDemo } from "@/lib/demo/mode";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -264,7 +266,7 @@ export default function DashboardClient({
 
   // Honour "keep me signed in" being unticked: end the session once the browser was closed.
   useEffect(() => {
-    if (!sessionShouldEnd()) return;
+    if (isDemo() || !sessionShouldEnd()) return;
     clearSessionChoice();
     void supabase.auth.signOut().then(() => {
       router.replace("/login");
@@ -579,6 +581,10 @@ export default function DashboardClient({
   }
 
   async function signOut() {
+    if (isDemo()) {
+      router.push("/login");
+      return;
+    }
     clearSessionChoice();
     await supabase.auth.signOut();
     router.push("/login");
@@ -1028,6 +1034,8 @@ export default function DashboardClient({
       </aside>
 
       <div className="relative z-10 min-h-screen lg:pl-[260px]">
+        {isDemo() && <DemoBanner />}
+
         <header className="nova-header sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-white/[0.08] px-4 sm:px-7">
           <div className="flex items-center gap-3">
             <button
