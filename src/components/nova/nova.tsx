@@ -34,6 +34,7 @@ const STT_KEY = "lifeos:stt";
 const FALLBACK_CODES = new Set(["network", "service-not-allowed", "unsupported", "language-not-supported"]);
 import { HELP_TEXT, PAGE_LABELS, matchLocalIntent, type PageName } from "./intents";
 import { useA11y, trapFocus } from "./accessibility";
+import { aiFetch } from "@/lib/ai/fetch";
 
 /* ------------------------------------------------------------------ */
 /* Summoning Nova from anywhere (header button, command palette, card) */
@@ -194,7 +195,7 @@ export default function Nova({ firstName, getBriefing, onNavigate, onNewTask }: 
       if (!turn.action) return;
       patchTurn(turn.id, { actionStatus: "saving" });
       try {
-        const response = await fetch("/api/ai/action", {
+        const response = await aiFetch("/api/ai/action", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ action: turn.action }),
@@ -301,7 +302,7 @@ export default function Nova({ firstName, getBriefing, onNavigate, onNewTask }: 
       // Everything else goes to Gemini through the existing server route.
       setThinking(true);
       try {
-        const response = await fetch("/api/ai/chat", {
+        const response = await aiFetch("/api/ai/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ message: text, voice: true }),
