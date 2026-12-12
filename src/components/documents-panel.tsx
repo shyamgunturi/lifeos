@@ -167,7 +167,7 @@ export default function DocumentsPanel({
     if (storageError) {
       setError(
         /row-level security|policy/i.test(storageError.message)
-          ? `You've reached your plan's document limit (${PLAN_LIMITS.free.docs} on Free). Delete a document to make room, or see Pricing.`
+          ? `You've reached your plan's document limit (${PLAN_LIMITS.free.docs} documents). Delete a document to make room.`
           : /exceed|too large|size/i.test(storageError.message)
             ? `This file is larger than the ${PLAN_LIMITS.free.fileMb} MB upload limit.`
             : `Upload failed: ${storageError.message}`

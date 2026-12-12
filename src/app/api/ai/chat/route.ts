@@ -51,7 +51,7 @@ export async function POST(request: Request) {
     }
     if (quota && quota.allowed === false) {
       return NextResponse.json(
-        { error: `You've used today's ${quota.limit} Nova messages. Your allowance resets tomorrow, or see /pricing for more.` },
+        { error: `You've used today's ${quota.limit} Nova messages. Your allowance resets tomorrow.` },
         { status: 429 }
       );
     }

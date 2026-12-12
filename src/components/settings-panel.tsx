@@ -210,7 +210,7 @@ export default function SettingsPanel({ email, username, onUsernameSaved, onSign
         <p className="text-sm text-white/70">What LifeOS stores, who helps run it, and your rights.</p>
         <div className="mt-3 flex flex-wrap gap-4">
           <Link href="/privacy" className="text-sm font-semibold text-cyan-200 underline">Read the privacy policy</Link>
-          <Link href="/pricing" className="text-sm font-semibold text-amber-200 underline">Plans and limits</Link>
+          <Link href="/pricing" className="text-sm font-semibold text-amber-200 underline">Free plan limits</Link>
         </div>
       </Card>
 
