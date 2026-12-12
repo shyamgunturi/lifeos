@@ -208,7 +208,10 @@ export default function SettingsPanel({ email, username, onUsernameSaved, onSign
       {/* Privacy */}
       <Card icon={ShieldCheck} title="Privacy" tone="text-emerald-200">
         <p className="text-sm text-white/70">What LifeOS stores, who helps run it, and your rights.</p>
-        <Link href="/privacy" className="mt-3 inline-flex text-sm font-semibold text-cyan-200 underline">Read the privacy policy</Link>
+        <div className="mt-3 flex flex-wrap gap-4">
+          <Link href="/privacy" className="text-sm font-semibold text-cyan-200 underline">Read the privacy policy</Link>
+          <Link href="/pricing" className="text-sm font-semibold text-amber-200 underline">Plans and limits</Link>
+        </div>
       </Card>
 
       {/* Account */}

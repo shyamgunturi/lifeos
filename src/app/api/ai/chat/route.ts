@@ -44,6 +44,18 @@ export async function POST(request: Request) {
       );
     }
 
+    // Daily Nova allowance per plan, counted in the database (supabase/plans.sql).
+    const { data: quota, error: quotaError } = await supabase.rpc("consume_nova");
+    if (quotaError && quotaError.code !== "PGRST202") {
+      return NextResponse.json({ error: "Nova is unavailable right now. Try again shortly." }, { status: 503 });
+    }
+    if (quota && quota.allowed === false) {
+      return NextResponse.json(
+        { error: `You've used today's ${quota.limit} Nova messages. Your allowance resets tomorrow, or see /pricing for more.` },
+        { status: 429 }
+      );
+    }
+
     const body = await request.json();
 
     const message =

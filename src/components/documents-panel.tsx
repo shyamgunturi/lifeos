@@ -1,5 +1,6 @@
 "use client";
 
+import { PLAN_LIMITS } from "@/lib/plans";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Archive,
@@ -30,7 +31,7 @@ type DocumentRecord = {
 };
 
 const BUCKET = "lifeos-documents";
-const MAX_FILE_SIZE = 20 * 1024 * 1024;
+const MAX_FILE_SIZE = PLAN_LIMITS.free.fileMb * 1024 * 1024;
 
 const CATEGORIES = [
   "Personal",
@@ -145,7 +146,7 @@ export default function DocumentsPanel({
     }
 
     if (selectedFile.size > MAX_FILE_SIZE) {
-      setError("This file is larger than the 20 MB upload limit.");
+      setError(`This file is larger than the ${PLAN_LIMITS.free.fileMb} MB upload limit.`);
       return;
     }
 
@@ -164,7 +165,13 @@ export default function DocumentsPanel({
       });
 
     if (storageError) {
-      setError(`Upload failed: ${storageError.message}`);
+      setError(
+        /row-level security|policy/i.test(storageError.message)
+          ? `You've reached your plan's document limit (${PLAN_LIMITS.free.docs} on Free). Delete a document to make room, or see Pricing.`
+          : /exceed|too large|size/i.test(storageError.message)
+            ? `This file is larger than the ${PLAN_LIMITS.free.fileMb} MB upload limit.`
+            : `Upload failed: ${storageError.message}`
+      );
       setUploading(false);
       return;
     }
@@ -323,7 +330,7 @@ export default function DocumentsPanel({
 
       <div className="flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 text-sm text-emerald-300">
         <ShieldCheck size={18} />
-        Your documents are private and accessible only through your account.
+        Your documents are private and accessible only through your account. Free plan: {PLAN_LIMITS.free.docs} documents, up to {PLAN_LIMITS.free.fileMb} MB each.
       </div>
 
       {error && (

@@ -17,6 +17,7 @@ export default function PrivacyPage() {
       <ul>
         <li><strong>Account details:</strong> your email address, username and a securely hashed password.</li>
         <li><strong>What you add:</strong> tasks, calendar events, income and spending entries, budgets, goals and milestones, job applications, documents you upload, and your conversations with Nova.</li>
+        <li><strong>Usage:</strong> your plan, and a daily count of Nova messages, used only to apply your plan&apos;s limits.</li>
         <li><strong>On your device only:</strong> your settings (accessibility, voice and sign-in preference) and, in the public demo, the sample data you change.</li>
       </ul>
       <p>LifeOS has no adverts, no tracking or analytics tools, and never sells or shares your data for marketing.</p>

@@ -1,4 +1,6 @@
 -- LifeOS security hardening — run BEFORE making the app public.
+-- Then run plans.sql and delete_account.sql (always run plans.sql AFTER this file:
+-- it adds the per-plan storage limit to the upload policy that this file resets).
 -- Supabase → SQL Editor → New query → paste → Run. Safe to run more than once.
 --
 -- What it does:

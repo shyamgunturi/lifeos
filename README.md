@@ -77,6 +77,8 @@ The Gemini API key never reaches the browser, and the model can only *propose* a
 3. **Database:** in Supabase → SQL Editor, run:
    - `supabase/career_applications.sql`, which creates the Career table
    - `supabase/security.sql`, which enforces owner-only Row Level Security on every table and makes the documents bucket private
+   - `supabase/plans.sql` (after security.sql), which adds plans, the daily Nova allowance and document limits, all enforced by the database
+   - `supabase/delete_account.sql`, which lets users delete their account from Settings
 4. **Auth URLs:** in Supabase → Authentication → URL Configuration:
    - set **Site URL** to `http://localhost:3000`
    - add `http://localhost:3000/**` to **Redirect URLs**
