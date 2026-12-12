@@ -1,4 +1,5 @@
 
+import { allow } from "@/lib/ai/rate-limit";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { validateData, tables, type Action, type Entity, type Operation } from "@/lib/ai/actions";
@@ -17,6 +18,10 @@ export async function POST(request: Request) {
         { error: "Please sign in again." },
         { status: 401 }
       );
+    }
+
+    if (!allow(`action:${user.id}`, 30, 60_000)) {
+      return NextResponse.json({ error: "Too many changes at once. Wait a moment and try again." }, { status: 429 });
     }
 
     const body = await request.json();

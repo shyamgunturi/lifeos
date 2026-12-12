@@ -27,6 +27,10 @@ const USERNAME_PATTERN = /^[a-zA-Z0-9_]{3,20}$/;
 
 /** Messages for /login?status=… set by /auth/callback. */
 const STATUS_MESSAGES: Record<string, { tone: "ok" | "warn"; text: string }> = {
+  deleted: {
+    tone: "ok",
+    text: "Your account and all your data have been deleted.",
+  },
   confirmed: {
     tone: "ok",
     text: "Your email is confirmed. Sign in to continue.",
@@ -485,6 +489,9 @@ export default function LoginPage() {
           </a>
 
           <p className="mt-6 text-center text-xs text-white/65">Secured by Supabase Auth · Your browser can save your password</p>
+          <p className="mt-2 text-center text-xs text-white/65">
+            By using LifeOS you agree to the <a href="/privacy" className="underline hover:text-white">privacy policy</a>.
+          </p>
         </section>
       </div>
     </main>

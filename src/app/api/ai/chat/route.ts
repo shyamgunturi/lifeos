@@ -1,4 +1,5 @@
 
+import { allow } from "@/lib/ai/rate-limit";
 import { GoogleGenAI } from "@google/genai";
 import {
   SYSTEM_INSTRUCTIONS,
@@ -32,6 +33,14 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { error: "Please sign in again." },
         { status: 401 }
+      );
+    }
+
+    // Protect the shared Gemini quota: each account gets a fair allowance.
+    if (!allow(`chat:${user.id}`, 20, 60_000) || !allow(`chat-day:${user.id}`, 300, 24 * 60 * 60_000)) {
+      return NextResponse.json(
+        { error: "You're sending messages very quickly. Wait a minute and try again." },
+        { status: 429 }
       );
     }
 

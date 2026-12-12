@@ -35,6 +35,8 @@ export async function POST(request: Request) {
     if (!allow(`demo-stt:${clientKey(request)}`, 15, 10 * 60_000) || !allow("demo-stt:all", 400, 60 * 60_000)) {
       return NextResponse.json({ error: "The demo has reached its voice limit for now. Type your request instead." }, { status: 429 });
     }
+  } else if (!allow(`stt:${user.id}`, 20, 60_000) || !allow(`stt-day:${user.id}`, 300, 24 * 60 * 60_000)) {
+    return NextResponse.json({ error: "Voice limit reached for now. Type your request, or try again later." }, { status: 429 });
   }
 
   const mimeType = (request.headers.get("content-type") ?? "").split(";")[0].trim();

@@ -17,7 +17,12 @@ import {
   LogOut,
   Loader2,
   CheckCircle2,
+  Trash2,
+  ShieldCheck,
 } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { isDemo } from "@/lib/demo/mode";
 import { createClient } from "@/lib/supabase/client";
 import { useA11y, type A11ySettings } from "@/components/nova/accessibility";
 import { isVoiceInputSupported } from "@/components/nova/speech";
@@ -200,6 +205,12 @@ export default function SettingsPanel({ email, username, onUsernameSaved, onSign
         </dl>
       </Card>
 
+      {/* Privacy */}
+      <Card icon={ShieldCheck} title="Privacy" tone="text-emerald-200">
+        <p className="text-sm text-white/70">What LifeOS stores, who helps run it, and your rights.</p>
+        <Link href="/privacy" className="mt-3 inline-flex text-sm font-semibold text-cyan-200 underline">Read the privacy policy</Link>
+      </Card>
+
       {/* Account */}
       <Card icon={LogOut} title="Account" tone="text-rose-200">
         <p className="text-sm text-white/60">Signing out removes your session from this device.</p>
@@ -207,7 +218,81 @@ export default function SettingsPanel({ email, username, onUsernameSaved, onSign
           <LogOut size={16} aria-hidden /> Sign out
         </button>
       </Card>
+
+      {!isDemo() && <DeleteAccountCard />}
     </div>
+  );
+}
+
+/** Permanently deletes the signed-in user's files, data and login (Google Play requirement). */
+function DeleteAccountCard() {
+  const supabase = useMemo(() => createClient(), []);
+  const router = useRouter();
+  const [confirmText, setConfirmText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function deleteAccount(event: FormEvent) {
+    event.preventDefault();
+    if (confirmText.trim() !== "DELETE" || busy) return;
+    setBusy(true);
+    setError("");
+    const { data: auth } = await supabase.auth.getUser();
+    const uid = auth.user?.id;
+    if (!uid) {
+      setError("You are signed out. Sign in again, then retry.");
+      setBusy(false);
+      return;
+    }
+    // 1. Uploaded documents live in a private folder named after the user id.
+    const bucket = supabase.storage.from("lifeos-documents");
+    for (let round = 0; round < 20; round++) {
+      const { data: files, error: listError } = await bucket.list(uid, { limit: 100 });
+      if (listError || !files?.length) break;
+      const { error: removeError } = await bucket.remove(files.map((f) => `${uid}/${f.name}`));
+      if (removeError) {
+        setError(`Could not delete your documents: ${removeError.message}`);
+        setBusy(false);
+        return;
+      }
+    }
+    // 2. Every row the user owns, then the login itself.
+    const { error: rpcError } = await supabase.rpc("delete_my_account");
+    if (rpcError) {
+      setError(`Your account could not be deleted (${rpcError.message}). Please email the address on the privacy page and it will be done for you.`);
+      setBusy(false);
+      return;
+    }
+    await supabase.auth.signOut();
+    router.replace("/login?status=deleted");
+  }
+
+  return (
+    <Card icon={Trash2} title="Delete account" tone="text-rose-200">
+      <p className="text-sm text-white/70">
+        Permanently deletes your account, all your data and every uploaded document. This cannot be undone.
+      </p>
+      <form onSubmit={deleteAccount} className="mt-3 flex flex-wrap items-center gap-2">
+        <label htmlFor="delete-confirm" className="sr-only">Type DELETE to confirm</label>
+        <input
+          id="delete-confirm"
+          value={confirmText}
+          onChange={(e) => setConfirmText(e.target.value)}
+          placeholder="Type DELETE to confirm"
+          autoComplete="off"
+          className="min-w-0 flex-1 rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm outline-none focus:border-rose-300/60"
+        />
+        <button
+          type="submit"
+          disabled={confirmText.trim() !== "DELETE" || busy}
+          className="inline-flex items-center gap-2 rounded-2xl bg-rose-500 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-40"
+        >
+          {busy ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <Trash2 size={16} aria-hidden />}
+          Delete my account
+        </button>
+      </form>
+      {error && <p role="alert" className="mt-2 text-sm text-rose-200">{error}</p>}
+    </Card>
   );
 }
 
