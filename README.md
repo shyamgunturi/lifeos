@@ -10,6 +10,10 @@ LifeOS brings tasks, calendar, money, goals, documents and job applications into
 
 ---
 
+## LifeOS 2090 (concept)
+
+**[Open LifeOS 2090](https://shyamgunturi.github.io/shyam/2090/lifeos/)**: the same sample life as the demo, as a 3D system orbiting Nova. From the centre out: today's 24-hour dial with a live "now" hand, your tasks (overdue ones pulse coral), goals as planets with progress rings and milestone moons, this month's budgets filling up, and job applications as comets that move closer as their deadlines approach. Type or talk to Nova: "brief me", "show my goals", "add task call the bank tomorrow", "complete dentist". It uses the app's own briefing and command rules, runs entirely in the browser and doesn't touch the live app. Source in [`2090/`](2090/), tests with `node --test 2090/tests/*.mjs`.
+
 ## Design
 
 LifeOS uses its own **Ink & Saffron** identity: a deep ink-teal background, saffron for actions and highlights, and aqua for Nova. Every text colour is checked against WCAG 2.2 AA contrast (4.5:1 or higher; body text is about 14:1), buttons use dark text on saffron, and focus outlines are clearly visible.
